@@ -109,6 +109,9 @@ struct AutoUnmountDevice : AutoDevice {
 std::vector<android::fs_mgr::Partition*> ListPartitionsWithSuffix(
         android::fs_mgr::MetadataBuilder* builder, const std::string& suffix);
 
+// Initialize a device before using it as the COW device for a dm-snapshot device.
+Return InitializeKernelCow(const std::string& device);
+
 // "Atomically" write string to file. This is done by a series of actions:
 // 1. Write to path + ".tmp"
 // 2. Move temporary file to path using rename()
@@ -130,6 +133,9 @@ void AppendExtent(google::protobuf::RepeatedPtrField<chromeos_update_engine::Ext
 // Wrapper around android::base::RemoveFileIfExists that includes logging.
 bool RemoveFileIfExists(const std::string& path);
 
+bool GetLegacyCompressionEnabledProperty();
+bool GetUserspaceSnapshotsEnabledProperty();
+bool CanUseUserspaceSnapshots();
 bool GetIouringEnabledProperty();
 bool GetXorCompressionEnabledProperty();
 bool GetODirectEnabledProperty();
